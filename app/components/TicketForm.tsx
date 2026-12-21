@@ -8,6 +8,7 @@ import { TicketInForm } from "../types";
 import { useRouter } from "next/navigation";
 
 const inputClass = "border-black border rounded-xl p-2";
+
 const errorClass = "text-red-600 text-sm";
 
 export default function TicketForm()  {
