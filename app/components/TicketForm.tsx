@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { TicketInForm } from "../types";
 import { useRouter } from "next/navigation";
-
+import { addTicket } from "../storage";
 const inputClass = "border-black border rounded-xl p-2";
 
 const errorClass = "text-red-600 text-sm";
@@ -18,8 +18,8 @@ export default function TicketForm()  {
   const {register,handleSubmit, formState: {errors}} = useForm<TicketInForm> ({resolver: zodResolver(ticketSchema),
   });
 
-  function onSubmit(data: TicketInForm) {
-    console.log(data);
+  async function onSubmit(data: TicketInForm) {
+    await addTicket(data)
     router.push("/requests");
   }
 
