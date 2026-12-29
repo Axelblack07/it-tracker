@@ -38,7 +38,7 @@ export default function TicketForm()  {
           <input id="nameApplicant" className={inputClass} {...register('nameApplicant')}/>
           {errors.nameApplicant && <p className={errorClass}>{errors.nameApplicant.message}</p>}
 
-          <button type="submit" className="text-xl px-auto my-4 rounded-2xl bg-green-500 hover:bg-green-600" >Добавить</button>
+          <button type="submit" className="text-xl my-4 cursor-pointer  py-2 rounded-2xl bg-green-500 hover:bg-green-600" >Добавить</button>
 
         </form>
     </div>
