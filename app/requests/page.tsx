@@ -17,6 +17,8 @@ export default function PageApplications() {
   return <p>Загрузка...</p>;
 }
 
+  const activeTickets = requests.filter((ticket) => !ticket.hidden)
+
   return (
 
     <div className="max-w-3xl mx-auto p-4">
@@ -28,11 +30,11 @@ export default function PageApplications() {
           Новая заявка
         </Link>
       </nav>
-      {requests.length === 0 ? (
+      {activeTickets.length === 0 ? (
         <p className="text-3xl">Заявок пока нет</p>
       ) : (
         <ul className="flex flex-col gap-5">
-          {requests.map((ticket) => (
+          {activeTickets.map((ticket) => (
             <li
               
               key={ticket.id}

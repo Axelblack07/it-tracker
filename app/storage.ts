@@ -1,3 +1,5 @@
+
+
 import { applications } from "./data";
 import { Ticket, TicketInForm } from "./types";
 
@@ -32,4 +34,12 @@ export async function addTicket(data: TicketInForm): Promise<void> {
   };
   const updated = [...tickets, newTicket];
   localStorage.setItem(KEY, JSON.stringify(updated));
+}
+
+export async function hideTicket(id: number): Promise<void> {
+
+  const tickets = await getTickets();
+  const updateTicket = tickets.map((p) => p.id === id ? {...p, hidden: true}: p);
+  localStorage.setItem(KEY, JSON.stringify(updateTicket));
+
 }
